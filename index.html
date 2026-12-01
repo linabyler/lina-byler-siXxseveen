@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WORLD HISTORY PROJECT — личный атлас</title>
+<style>
+:root{--bg:#f4f0e7;--paper:#fffdf7;--ink:#252a2b;--muted:#6e7471;--line:#d9d4c8;--accent:#45645a;--accent2:#b36d4c;--soft:#e8e5da}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:#253a36;color:#f8f5ec;padding:34px 20px 28px;border-bottom:5px solid #b36d4c}
+.wrap{max-width:1050px;margin:auto;padding:0 18px}
+.eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#d6c8ad}
+h1{font-family:Georgia,serif;font-size:clamp(32px,6vw,60px);line-height:1.03;margin:12px 0}
+header p{max-width:680px;color:#e1e5dc;margin:0}
+main{padding:24px 0 60px}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+nav a,.pill{border:1px solid var(--line);border-radius:999px;padding:7px 12px;text-decoration:none;color:var(--ink);background:var(--paper);font-size:13px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px;margin:16px 0;box-shadow:0 4px 16px #253a3608}
+h2{font-family:Georgia,serif;font-size:27px;margin:0 0 12px}
+h3{font-size:17px;margin:0 0 8px}
+small,.muted{color:var(--muted)}
+.progress{height:10px;background:var(--soft);border-radius:20px;overflow:hidden;margin:12px 0}
+.progress span{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{background:var(--soft);padding:13px;border-radius:12px}
+.stat b{display:block;font-size:24px;font-family:Georgia,serif}
+.resource-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.resource{display:block;border:1px solid var(--line);border-radius:12px;padding:14px;text-decoration:none;color:inherit;background:#fffefa}
+.resource strong{display:block;margin-bottom:5px}.resource span{font-size:13px;color:var(--muted)}
+.phase{border-top:1px solid var(--line);padding:16px 0}
+.phase:first-of-type{border-top:0}
+.week{display:flex;gap:12px;padding:10px 0;border-bottom:1px dashed #e5e0d6;align-items:flex-start}
+.week:last-child{border-bottom:0}
+.week input{margin-top:5px;accent-color:var(--accent);width:18px;height:18px;flex-shrink:0}
+.week label{cursor:pointer;flex:1}
+.week label b{display:block}
+.week label span{display:block;color:var(--muted);font-size:13px}
+.week.done label b{text-decoration:line-through;color:var(--muted)}
+ .topic-links{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.topic-links a{display:inline-block;font-size:12px;color:var(--accent);border:1px solid #cbd5cd;background:#f5f7f2;border-radius:7px;padding:5px 8px;text-decoration:none}
+.topic-links a:active{background:#e4ebe5}
+
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+button{border:1px solid var(--line);background:var(--paper);padding:9px 13px;border-radius:9px;color:var(--ink);cursor:pointer}
+button.primary{background:var(--accent);color:white;border-color:var(--accent)}
+input[type="search"]{width:100%;border:1px solid var(--line);border-radius:10px;padding:12px;background:white;font:inherit;margin:8px 0}
+details{border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0;background:#fffefa}
+summary{cursor:pointer;font-weight:650}
+textarea{width:100%;min-height:100px;border:1px solid var(--line);border-radius:10px;padding:12px;font:inherit;background:white}
+footer{padding:22px 0;color:var(--muted);font-size:13px}
+@media(max-width:600px){.stats{grid-template-columns:1fr}.panel{padding:15px}header{padding-top:25px}}
+</style>
+
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#253a36">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="World History">
+<link rel="icon" href="./icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+
+</head>
+<body>
+<header><div class="wrap">
+<div class="eyebrow">Personal learning archive · 2026—</div>
+<h1>WORLD HISTORY<br>PROJECT</h1>
+<p>личный маршрут по истории человечества: эпохи, государства, культуры, карты, источники и связи между регионами. изучай в своём темпе.</p>
+</div></header>
+<main class="wrap">
+<nav>
+<a href="#start">старт</a><a href="#sources">библиотека</a><a href="#maps">карты</a><a href="#roadmap">52 недели</a><a href="#method">метод</a><a href="#notes">заметки</a>
+</nav>
+<section class="panel" id="start">
+<h2>твой прогресс</h2><p class='muted'>Теперь у каждой темы есть отдельные ссылки на материалы.</p>
+<div class="stats">
+<div class="stat"><b id="doneCount">0</b><small>недель завершено</small></div>
+<div class="stat"><b>52</b><small>недели в маршруте</small></div>
+<div class="stat"><b id="percent">0%</b><small>общий прогресс</small></div>
+</div>
+<div class="progress"><span id="bar"></span></div>
+<p class="muted">Не обязательно идти строго по расписанию. Если тема захватила — задержись на ней. Это не гонка.</p>
+</section>
+
+<section class="panel" id="sources">
+<h2>библиотека: где учиться</h2>
+<div class="resource-grid">
+<a class="resource" href="https://www.khanacademy.org/humanities/all-history/world-history" target="_blank" rel="noopener"><strong>Khan Academy — World History</strong><span>Основной последовательный курс: видео, статьи, задания.</span></a>
+<a class="resource" href="https://www.oerproject.com/world-history/" target="_blank" rel="noopener"><strong>OER Project — World History</strong><span>Бесплатные курсы, материалы, источники и активности.</span></a>
+<a class="resource" href="https://bhp-public.oerproject.com/" target="_blank" rel="noopener"><strong>Big History Project</strong><span>От истории Вселенной и Земли к человечеству.</span></a>
+<a class="resource" href="https://www.worldhistory.org/" target="_blank" rel="noopener"><strong>World History Encyclopedia</strong><span>Статьи о событиях, людях, государствах и культурах.</span></a>
+<a class="resource" href="https://www.britannica.com/" target="_blank" rel="noopener"><strong>Encyclopaedia Britannica</strong><span>Проверка дат, биографий и кратких справок.</span></a>
+<a class="resource" href="https://arzamas.academy/courses" target="_blank" rel="noopener"><strong>Arzamas</strong><span>Русскоязычные лекции и курсы по истории культуры.</span></a>
+<a class="resource" href="https://sourcebooks.fordham.edu/" target="_blank" rel="noopener"><strong>Internet History Sourcebooks</strong><span>Исторические документы, письма, хроники и речи.</span></a>
+<a class="resource" href="https://www.youtube.com/@crashcourse" target="_blank" rel="noopener"><strong>Crash Course</strong><span>Плейлисты World History, European History и Big History.</span></a>
+<a class="resource" href="https://www.youtube.com/@OERProject" target="_blank" rel="noopener"><strong>OER Project — YouTube</strong><span>Короткие объясняющие видео по мировой истории.</span></a>
+<a class="resource" href="https://www.youtube.com/@Arzamaschannel" target="_blank" rel="noopener"><strong>Arzamas — YouTube</strong><span>Лекции и видео на русском языке.</span></a>
+<a class="resource" href="https://www.metmuseum.org/toah/" target="_blank" rel="noopener"><strong>Met — Heilbrunn Timeline</strong><span>История искусства по эпохам, регионам и темам.</span></a>
+<a class="resource" href="https://whc.unesco.org/en/list/1442/" target="_blank" rel="noopener"><strong>UNESCO — Шёлковые пути</strong><span>Исторические маршруты, обмены и наследие Центральной Азии.</span></a>
+</div>
+</section>
+
+<section class="panel" id="maps">
+<h2>исторический атлас</h2>
+<div class="resource-grid">
+<a class="resource" href="https://pastlas.com/" target="_blank" rel="noopener"><strong>Pastlas</strong><span>Государства и события на общей временной шкале.</span></a>
+<a class="resource" href="https://chronoatlas.nl/" target="_blank" rel="noopener"><strong>ChronoAtlas</strong><span>Империи, правители, маршруты и границы.</span></a>
+<a class="resource" href="https://worldrewind.com/" target="_blank" rel="noopener"><strong>WorldRewind</strong><span>Перематывай глобус к нужному году и месту.</span></a>
+<a class="resource" href="https://thewheeleratlas.com/" target="_blank" rel="noopener"><strong>The Wheeler Atlas</strong><span>Границы, культуры, языки, религии и торговля.</span></a>
+<a class="resource" href="https://worldhistoryinpictures.com/" target="_blank" rel="noopener"><strong>World History in Pictures</strong><span>Истории, изображения и параллельные шкалы.</span></a>
+<a class="resource" href="https://www.metmuseum.org/toah/chronology/" target="_blank" rel="noopener"><strong>Met — Chronologies</strong><span>Хронологии искусства по регионам и эпохам.</span></a>
+</div>
+<p class="muted">Исторические границы часто реконструированы и приблизительны, особенно для древности. Сверяй карты с текстами и исследованиями.</p>
+</section>
+
+<section class="panel" id="roadmap">
+<h2>маршрут по темам</h2>
+<p class="muted">Отмечай завершённые темы. У каждой темы есть отдельные тематические ссылки: статьи WHE, уроки Khan Academy, поиск видео из образовательных каналов и архив первоисточников Fordham. Прогресс сохраняется в этом браузере.</p>
+<input type="search" id="search" placeholder="найти тему: например, «Китай», «Рим», «революция»">
+<div class="toolbar"><button class="primary" id="showAll">показать весь план</button><button id="showOpen">только незавершённые</button><button id="reset">сбросить отметки</button></div>
+<div id="roadmapContent"></div>
+</section>
+
+<section class="panel" id="method">
+<h2>как заниматься каждую неделю</h2>
+<ol>
+<li><b>Карта — 10 минут.</b> Найди регион и посмотри, какие государства существовали в выбранный период.</li>
+<li><b>Видео — 15–30 минут.</b> Получи общий сюжет и основные понятия.</li>
+<li><b>Статья — 20–40 минут.</b> Прочитай подробное объяснение и выпиши причины и последствия.</li>
+<li><b>Первоисточник — по возможности.</b> Прочитай короткий отрывок письма, закона, хроники или речи.</li>
+<li><b>Связи — 10 минут.</b> Что происходило в других регионах в то же время?</li>
+<li><b>Вспомни без подсказок.</b> Расскажи тему своими словами или нарисуй мини-карту.</li>
+</ol>
+<h3>шаблон конспекта</h3>
+<ul>
+<li>Период и даты:</li><li>Регион и карта:</li><li>Главные государства и народы:</li><li>Что произошло:</li><li>Причины:</li><li>Последствия:</li><li>Что происходило одновременно в других регионах:</li><li>3 важных имени / понятия:</li><li>Что остаётся спорным или неизвестным:</li><li>Источники:</li>
+</ul>
+<h3>проверка понимания</h3>
+<p>Смогу ли я объяснить событие без чтения? Понимаю ли причины и последствия? Знаю ли, где это происходило? Могу ли связать его с историей другой страны?</p>
+</section>
+
+<section class="panel" id="notes">
+<h2>личные заметки</h2>
+<p class="muted">Записывай вопросы, страны для отдельного изучения, интересные даты и темы, к которым хочешь вернуться.</p>
+<textarea id="notesArea" placeholder="например: хочу отдельно изучить историю Ирландии, Мали и Казахского ханства..."></textarea>
+<div class="toolbar"><button class="primary" id="saveNotes">сохранить заметки</button><span class="muted" id="savedStatus"></span></div>
+</section>
+<footer>WORLD HISTORY PROJECT · учебный личный архив. Проверяй важные факты по нескольким надёжным источникам; карты и краткие видео — отправная точка, а не окончательный ответ.</footer>
+</main>
+<script>
+const phases=[
+["Часть I · Древний мир",[
+["Происхождение человечества","Эволюция человека, Homo sapiens, расселение, палеолит."],
+["Неолитическая революция","Земледелие, оседлость, первые поселения и одомашнивание."],
+["Месопотамия I","Шумеры, Аккад, города-государства, клинопись."],
+["Месопотамия II","Вавилон, Хаммурапи, Ассирия, Нововавилонское царство."],
+["Древний Египет I","Раннее и Древнее царства, пирамиды, Нил."],
+["Древний Египет II","Среднее и Новое царства, Эхнатон, Рамсес II."],
+["Долина Инда и Нубия","Хараппа, Мохенджо-Даро, Куш и ранние африканские государства."],
+["Древний Китай","Шан, Чжоу, Конфуций, даосизм, Цинь и Хань."],
+["Персия","Мидия, Ахемениды, Кир, Дарий, зороастризм."],
+["Древняя Индия","Ведический период, индуизм, буддизм, Маурьи, Ашока."],
+["Древняя Греция I","Минойцы, микенцы, полисы, Афины и Спарта."],
+["Древняя Греция II","Персидские войны, Пелопоннесская война, Александр, эллинизм."],
+["Древний Рим I","Царство, республика, Пунические войны, Цезарь."],
+["Древний Рим II","Империя, христианство, кризисы и разделение."],
+["Другие древние миры","Майя, Ольмеки, Аксум, Карфаген, ранние общества Америки."]
+]],
+["Часть II · Средневековый мир",[
+["Раннее средневековье Европы","Переселение народов, франки, Карл Великий."],
+["Византия","Юстиниан, православие, иконоборчество, культура."],
+["Ислам и халифаты","Мухаммед, праведные халифы, Омейяды и Аббасиды."],
+["Викинги и Русь","Скандинавия, торговля, Киевская Русь, ранние королевства."],
+["Тюркские каганаты","Тюркские государства, степь, уйгуры и кочевые общества."],
+["Шёлковый путь","Торговля, религии, технологии и Центральная Азия."],
+["Монголы","Чингисхан, империя, улусы, Золотая Орда и последствия завоеваний."],
+["Китай и Япония","Тан, Сун, Хэйан, самураи, сёгунаты."],
+["Средневековая Индия","Делийский султанат, региональные государства и культурные обмены."],
+["Африка","Гана, Мали, Сонгай, Тимбукту, Эфиопия и суахилийские города."],
+["Европа высокого средневековья","Феодализм, города, крестовые походы, торговля."],
+["Чёрная смерть и перемены","Чума, демография, экономика и общество."],
+["Османы и Византия","Османское расширение, Константинополь, восточное Средиземноморье."],
+["Америка до колонизации","Ацтеки, майя, инки и другие общества."],
+["Мир около 1500 года","Сравни Европу, Африку, Азию, Америки и Океанию."]
+]],
+["Часть III · Раннее новое время",[
+["Возрождение","Италия, искусство, гуманизм, городские государства."],
+["Реформация","Лютер, протестантизм, католическая реформа."],
+["Османская и Персидская империи","Османы, Сефевиды, соперничество и религия."],
+["Моголы и Южная Азия","Бабур, Акбар, империя Великих Моголов."],
+["Китай и Япония","Мин, Цин, Токугава, государство и торговля."],
+["Морские открытия","Португалия, Испания, морские маршруты и экспедиции."],
+["Колонизация Америки","Конкиста, колониальные общества, сопротивление коренных народов."],
+["Колумбов обмен","Перемещение растений, животных, людей, болезней и товаров."],
+["Работорговля","Атлантическая работорговля, плантации и последствия."],
+["Европа XVII века","Тридцатилетняя война, Вестфальский мир, абсолютизм."],
+["Английские революции","Гражданская война, республика, Славная революция."],
+["Научная революция","Коперник, Галилей, Ньютон и изменение картины мира."],
+["Просвещение","Философы, права, государство, общественные идеи."],
+["Мир около 1750 года","Сравнение империй, торговли, культур и колоний."]
+]],
+["Часть IV · Революции и империи",[
+["Семилетняя война","Глобальный конфликт и борьба империй."],
+["Американская революция","Колонии, независимость, республика."],
+["Французская революция I","Причины, 1789 год, монархия и республика."],
+["Французская революция II","Якобинцы, террор, Директория, Наполеон."],
+["Гаитянская революция","Рабство, революция и независимость Гаити."],
+["Латинская Америка","Боливар, Сан-Мартин, независимость колоний."],
+["Промышленная революция","Пар, фабрики, уголь, транспорт и города."],
+["Идеологии XIX века","Либерализм, консерватизм, национализм, социализм."],
+["Революции 1848 года","Европейские революции и политические перемены."],
+["Объединение Италии и Германии","Национальные движения и создание государств."],
+["Гражданская война США","Рабство, федерация, реконструкция."],
+["Империализм","Колониальные державы и борьба за территории."],
+["Раздел Африки","Колонизация, сопротивление и последствия."],
+["Азия XIX века","Опиумные войны, Мэйдзи, кризис Цин."],
+["Мир перед 1914 годом","Национализм, союзы, Балканы и причины войны."]
+]],
+["Часть V · XX век",[
+["Первая мировая война","Причины, фронты, революции и завершение."],
+["Российская революция","1917 год, гражданская война, создание СССР."],
+["Межвоенный мир","Версальская система, новые государства, кризисы."],
+["Великая депрессия","Экономический кризис и политические последствия."],
+["Фашизм и нацизм","Идеологии, диктатуры и разрушение демократии."],
+["Вторая мировая война I","Европа, нападения, оккупация и сопротивление."],
+["Вторая мировая война II","Азия и Тихий океан, завершение войны."],
+["Холокост и память","Преследование, геноцид, свидетельства и память."],
+["Послевоенный мир","ООН, восстановление, новые международные институты."],
+["Холодная война I","США, СССР, НАТО, Варшавский договор."],
+["Холодная война II","Корея, Вьетнам, Куба и гонка вооружений."],
+["Деколонизация","Независимость Индии, Африки и других регионов."],
+["Китай и Азия XX века","Китайская революция, реформы, региональные перемены."],
+["Ближний Восток и Африка","Государства после независимости, конфликты и развитие."],
+["Конец холодной войны","Перестройка, 1989 год, распад СССР."]
+]],
+["Часть VI · Современный мир",[
+["Мир после 1991 года","Новые государства, международные отношения."],
+["Современная глобализация","Торговля, миграция, технологии, взаимозависимость."]
+]]
+];
+const root=document.getElementById('roadmapContent');let weekNo=0;
+phases.forEach((phase,p)=>{
+ const section=document.createElement('div');section.className='phase';
+ const title=document.createElement('h3');title.textContent=phase[0];section.appendChild(title);
+ phase[1].forEach(item=>{
+  weekNo++;const id='week-'+weekNo;const row=document.createElement('div');row.className='week';
+  const cb=document.createElement('input');cb.type='checkbox';cb.id=id;cb.dataset.week=weekNo;
+  const label=document.createElement('label');label.htmlFor=id;
+  const strong=document.createElement('b');strong.textContent='Тема '+weekNo+' · '+item[0];
+  const span=document.createElement('span');span.textContent=item[1];
+  const links=document.createElement('div');links.className='topic-links';
+  const topic=item[0];
+  const articleUrl='https://www.google.com/search?q='+encodeURIComponent('site:worldhistory.org '+topic);
+  const khanUrl='https://www.khanacademy.org/search?page_search_query='+encodeURIComponent(topic+' history');
+  const videoUrl='https://www.youtube.com/results?search_query='+encodeURIComponent(topic+' history Khan Academy Crash Course OER Project World History Encyclopedia');
+  const primaryUrl='https://sourcebooks.fordham.edu/';
+  [[articleUrl,'статьи World History Encyclopedia'],[khanUrl,'урок Khan Academy'],[videoUrl,'видео: Khan / Crash Course / OER / WHE'],[primaryUrl,'архив первоисточников Fordham']].forEach(([url,text])=>{
+    const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';a.textContent=text;links.appendChild(a);
+  });
+  label.append(strong,span,links);row.append(cb,label);section.appendChild(row);
+  cb.addEventListener('change',()=>{localStorage.setItem(id,cb.checked?'1':'0');row.classList.toggle('done',cb.checked);updateProgress();});
+ });
+ root.appendChild(section);
+});
+function updateProgress(){const boxes=[...document.querySelectorAll('#roadmapContent input')];const n=boxes.filter(x=>x.checked).length;document.getElementById('doneCount').textContent=n;document.getElementById('percent').textContent=Math.round(n/boxes.length*100)+'%';document.getElementById('bar').style.width=n/boxes.length*100+'%';}
+document.querySelectorAll('#roadmapContent input').forEach(cb=>{cb.checked=localStorage.getItem(cb.id)==='1';cb.closest('.week').classList.toggle('done',cb.checked);});
+updateProgress();
+let openOnly=false;
+function filter(){const q=document.getElementById('search').value.toLowerCase();document.querySelectorAll('.week').forEach(row=>{const match=row.textContent.toLowerCase().includes(q);const show=match&&(!openOnly||!row.querySelector('input').checked);row.style.display=show?'flex':'none';});document.querySelectorAll('.phase').forEach(section=>{section.style.display=[...section.querySelectorAll('.week')].some(r=>r.style.display!=='none')?'block':'none';});}
+document.getElementById('search').addEventListener('input',filter);
+document.getElementById('showAll').onclick=()=>{openOnly=false;filter();};
+document.getElementById('showOpen').onclick=()=>{openOnly=true;filter();};
+document.getElementById('reset').onclick=()=>{if(confirm('Сбросить все отметки о неделях?')){document.querySelectorAll('#roadmapContent input').forEach(cb=>{cb.checked=false;localStorage.removeItem(cb.id);cb.closest('.week').classList.remove('done');});updateProgress();filter();}};
+const notes=document.getElementById('notesArea');notes.value=localStorage.getItem('whp-notes')||'';
+document.getElementById('saveNotes').onclick=()=>{localStorage.setItem('whp-notes',notes.value);document.getElementById('savedStatus').textContent='сохранено';};
+</script>
+
+<script>
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+}
+</script>
+
+</body>
+</html>
